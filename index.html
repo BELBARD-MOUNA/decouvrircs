@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architectes emblématiques - Casamemoire</title>
+    <style>
+      :root {
+        --white: #ffffff;
+        --black: #000000;
+        --blue: #193257;
+        --orange: #f1562a;
+        --ink: #0f0f0f;
+        --muted: #4a4a4a;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      /* Container général */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-bottom: 20px;
+        color: var(--blue);
+      }
+
+      p {
+        margin-bottom: 20px;
+      }
+
+      .intro-panel {
+        position: relative;
+        padding: 18px 20px;
+        margin: 14px 0 28px;
+        border-radius: 12px;
+        background: var(--white);
+        border: 1px solid rgba(25, 50, 87, 0.12);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .intro-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Crect width='420' height='240' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23193257' stroke-opacity='0.14' stroke-width='2'%3E%3Cpath d='M30 40c40 10 70 30 90 60s40 50 80 60 80 0 130-20'/%3E%3Cpath d='M10 90c50-10 90 0 120 20s60 50 110 50 90-20 160-10'/%3E%3Cpath d='M40 180c40-20 70-30 110-20s70 40 130 40 90-10 120-30'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f1562a' stroke-opacity='0.18' stroke-width='2'%3E%3Cpath d='M60 60c20 30 40 40 70 50s50 20 70 50'/%3E%3Cpath d='M260 70c30 20 40 40 50 70s30 50 60 60'/%3E%3C/g%3E%3Cg fill='%23193257' fill-opacity='0.08'%3E%3Ccircle cx='90' cy='110' r='10'/%3E%3Ccircle cx='220' cy='120' r='12'/%3E%3Ccircle cx='320' cy='140' r='8'/%3E%3C/g%3E%3Cpath d='M0 210h420' stroke='%23193257' stroke-opacity='0.08' stroke-width='2'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-position: center;
+        background-size: 420px 240px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .intro-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.92) 0%,
+          rgba(255, 255, 255, 0.86) 55%,
+          rgba(255, 255, 255, 0.92) 100%
+        );
+        pointer-events: none;
+      }
+
+      .intro-panel p {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 12px;
+        color: var(--ink);
+      }
+
+      /* Grid architectes */
+      .architects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 34px;
+        margin-bottom: 70px;
+      }
+
+      /* Cards */
+      .architect-card {
+        perspective: 1200px;
+      }
+
+      .card-inner {
+        position: relative;
+        height: 320px;
+        border-radius: 14px;
+        transform-style: preserve-3d;
+        transition: transform 0.6s ease;
+      }
+
+      .architect-card:hover .card-inner,
+      .architect-card.is-flipped .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(25, 50, 87, 0.12);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-front {
+        background: var(--white);
+      }
+
+      .card-back {
+        transform: rotateY(180deg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .card-back::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.05),
+          rgba(0, 0, 0, 0.45)
+        );
+      }
+
+      .card-back-label {
+        margin-top: auto;
+        padding: 16px 18px;
+        color: var(--white);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        position: relative;
+        z-index: 1;
+        background: rgba(25, 50, 87, 0.6);
+      }
+
+      .card-media {
+        height: 190px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+      }
+
+      .card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(241, 86, 42, 0.3),
+          rgba(241, 86, 42, 0)
+        );
+      }
+
+      .card-body {
+        padding: 20px 22px 24px;
+        background: var(--white);
+        border-top: 6px solid var(--orange);
+      }
+
+      .card-title {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      .card-meta {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Sections Henri Prost & Ecochard */
+      .architect-details {
+        background: var(--white);
+        padding: 30px;
+        margin-bottom: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        border-left: 6px solid var(--orange);
+      }
+
+      .timeline {
+        margin: 40px 0;
+      }
+
+      .timeline-item {
+        margin-bottom: 15px;
+        padding-left: 12px;
+        border-left: 3px solid var(--orange);
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .architects-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 26px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .architects-grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .card-media {
+          height: 170px;
+        }
+        .card-inner {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HERO / Intro -->
+      <h1>Architectes emblématiques</h1>
+      <div class="intro-panel">
+        <p>
+          Les architectes viennent d’Europe (France) ou d’Afrique du Nord
+          (Algérie, Tunisie). Encouragés par l’atmosphère innovante qui règne à
+          Casablanca, ils vont pouvoir réaliser des édifices d’envergure. Libres
+          dans leurs orientations, ils sauront, indifféremment, concevoir leurs
+          œuvres dans les styles relevés à Casablanca.
+        </p>
+        <p>
+          Ils trouveront dans l’architecture traditionnelle marocaine la
+          correspondance avec le mouvement cubiste (toit terrasse, volumes
+          dépouillés) et dans l’artisanat local (zelliges, fers forgés) les
+          éléments de décoration propres à l’architecture « art déco ». En
+          étudiant l’habitat marocain et l’organisation des villes, ils sauront
+          aussi construire les nouveaux quartiers, exemple des Habous. Plus
+          tard, après la 2nd guerre mondiale, des jeunes architectes
+          expérimenteront de nouveaux modes d’habitat. La réputation de
+          modernité de Casablanca se transforme définitivement en tradition.
+        </p>
+      </div>
+
+      <!-- Grid des architectes -->
+      <h2>Principaux architectes ayant exercé à Casablanca</h2>
+      <div class="architects-grid">
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/albert-laprade.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Albert Laprade (1883-1962)</h3>
+                <p class="card-meta">Casablanca : 1915-1917</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/albert-laprade.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Albert Laprade</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/hyppolite-delaporte.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Hyppolite Joseph Delaporte (1875-1962)
+                </h3>
+                <p class="card-meta">Casablanca : 1913-1955</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/hyppolite-delaporte.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">
+                Batiment d'Hyppolite J. Delaporte
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/auguste-perret.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Auguste Perret (1874-1954)</h3>
+                <p class="card-meta">Casablanca : 1913-1920</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/auguste-perret.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Auguste Perret</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/marius-boyer.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Marius Boyer (1885-1947)</h3>
+                <p class="card-meta">Casablanca : 1919-1947</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/marius-boyer.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment de Marius Boyer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/pierre-jabin.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Pierre Jabin (1894-1967)</h3>
+                <p class="card-meta">Casablanca : 1915-1955</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/pierre-jabin.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment de Pierre Jabin</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/auguste-cadet.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Auguste Cadet (1881-1956)</h3>
+                <p class="card-meta">Casablanca : 1918-1956</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/auguste-cadet.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Auguste Cadet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/edmond-brion.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Edmond Brion (1885-1973)</h3>
+                <p class="card-meta">Casablanca : 1918-1973</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/edmond-brion.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Edmond Brion</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/joseph-elias-suraqui.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Joseph et Elias Suraqui</h3>
+                <p class="card-meta">
+                  (1893-1975) (1893-1977) - Casablanca : 1923-1975
+                </p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/joseph-elias-suraqui.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment des freres Suraqui</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/marcel-desmet.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Marcel Desmet (1892-1973)</h3>
+                <p class="card-meta">Casablanca : 1932-1962</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/marcel-desmet.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment de Marcel Desmet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/erwin-hinnen.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Erwin Hinnen (1894-1986)</h3>
+                <p class="card-meta">Casablanca : 1931-1974</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/erwin-hinnen.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Erwin Hinnen</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/albert-planque.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Albert Planque (1910-1972)</h3>
+                <p class="card-meta">Casablanca : 1943-1970</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/albert-planque.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Albert Planque</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/alexandre-courtois.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Alexandre Courtois (1904-1974)</h3>
+                <p class="card-meta">Casablanca : 1942-1965</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/alexandre-courtois.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Alexandre Courtois</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/emile-duhon.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Emile Duhon (1911-1983)</h3>
+                <p class="card-meta">Casablanca : 1946-1975</p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/emile-duhon.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Emile Duhon</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/jean-francois-zevaco.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Jean Francois Zevaco</h3>
+                <p class="card-meta">
+                  Ne en 1916, Casablanca - Exerce depuis 1947
+                </p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/jean-francois-zevaco.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment de J.F. Zevaco</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="architect-card">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div
+                class="card-media"
+                style="
+                  background-image: url(&quot;images/architects/elie-azagury.jpg&quot;);
+                "
+              ></div>
+              <div class="card-body">
+                <h3 class="card-title">Elie Azagury</h3>
+                <p class="card-meta">
+                  Ne en 1918, Casablanca - Exerce depuis 1950
+                </p>
+              </div>
+            </div>
+            <div
+              class="card-face card-back"
+              style="
+                background-image: url(&quot;images/buildings/elie-azagury.jpg&quot;);
+              "
+            >
+              <div class="card-back-label">Batiment d'Elie Azagury</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Henri Prost -->
+      <div class="architect-details">
+        <h2>Henri Prost</h2>
+        <h3>Plan d’aménagement 1915</h3>
+        <p>
+          A partir de 1912, avec la signature du traité du protectorat, les
+          premières constructions importantes apparaissent en dehors de
+          l'enceinte de l'ancienne médina. La spéculation sur les terrains est
+          féroce et l'urgence d'une réglementation s'impose. Après les premiers
+          plans d'aménagement de géomètres, dont Tardif qui dessine l'emprise de
+          la nouvelle ville circonscrite par le boulevard circulaire, le premier
+          Résident général au Maroc, le Maréchal Lyautey, fait nommer
+          l'urbaniste Henri Prost, "Directeur du service spécial d'architecture
+          et des plans des villes", en février 1914.
+        </p>
+        <p>
+          Henri Prost, qui reste 8 ans au Maroc, présente son premier plan
+          d'aménagement pour Casablanca en 1915. Il va inscrire définitivement
+          Casablanca dans l'histoire des villes modernes, en mettant en œuvre
+          pour celle-ci, voulue "capitale économique" dotée d'un grand port par
+          le Général Lyautey, une réglementation originale et innovante en
+          matière d'urbanisme.
+        </p>
+      </div>
+
+      <!-- Michel Ecochard -->
+      <div class="architect-details">
+        <h2>Michel Ecochard</h2>
+        <p>
+          Casablanca, médiatisée en même temps qu'elle se construit, devient
+          alors le rendez-vous de la modernité pour ses habitants, immigrés de
+          l'intérieur du pays ou de l'étranger, comme pour ceux qui la visitent.
+          La réglementation des plans de Henri Prost reste en vigueur jusqu'à la
+          fin des années 40. Bien qu'en 1943, Alexandre Courtois soit chargé de
+          leur remaniement, ce n'est qu'avec l'arrivée de Michel Ecochard en
+          1947 qu'un nouveau plan d'aménagement sera mis en place.
+        </p>
+        <p>
+          Michel Ecochard, second grand urbaniste de Casablanca, inspiré des
+          principes de la charte d'Athènes, propose, en 1951, un plan
+          d'extension linéaire le long de la côte qui reliera les deux pôles
+          portuaires de Casablanca et de Mohammedia, bordé par la création de
+          l'autoroute Casablanca-Rabat. Il réalise la percée de l'avenue des
+          F.A.R., relançant le projet de quartier des affaires proche du port.
+        </p>
+      </div>
+
+      <!-- Timeline / Quelques dates -->
+      <div class="timeline">
+        <h2>Quelques dates</h2>
+        <div class="timeline-item">
+          Henri Prost (1874–1959) dirige les services des plans des villes au
+          Maroc de 1914 à 1922
+        </div>
+        <div class="timeline-item">
+          Alexandre Courtois (1904–1974) exerce au Maroc de 1942 à 1965
+        </div>
+        <div class="timeline-item">
+          Michel Ecochard (1905–1985) est directeur de l’urbanisme du
+          Protectorat de 1946 à 1952
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const supportsHover = window.matchMedia("(hover: hover)").matches;
+      if (!supportsHover) {
+        document.querySelectorAll(".architect-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            card.classList.toggle("is-flipped");
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
